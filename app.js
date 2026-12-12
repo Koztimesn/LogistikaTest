@@ -3929,8 +3929,9 @@ const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 function syncThemeButton() {
   const dark = document.documentElement.dataset.theme === "dark";
-  themeToggle.innerHTML = `${dark ? SUN : MOON}<span class="theme-label">${dark ? "Жарық" : "Қараңғы"}</span>`;
-  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.innerHTML = `${SUN}${MOON}<span class="theme-knob">${dark ? MOON : SUN}</span>`;
+  themeToggle.setAttribute("aria-checked", String(dark));
+  themeToggle.title = dark ? "Жарық тақырып" : "Қараңғы тақырып";
 }
 
 themeToggle.addEventListener("click", () => {
