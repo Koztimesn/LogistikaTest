@@ -16,6 +16,97 @@
   --red-soft: #fff0f0;
   --shadow: 0 24px 70px rgba(12, 39, 48, 0.12);
   --radius: 15px;
+  --text-2: #334155;
+  --good-ink: #065f46;
+  --bad-ink: #991b1b;
+  --glass: rgba(255, 255, 255, 0.72);
+  --panel-glass: rgba(255, 255, 255, 0.96);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1417;
+  --panel: #132126;
+  --paper: #172a30;
+  --text: #e5eff1;
+  --muted: #93a9b3;
+  --line: #24393f;
+  --primary-dark: #4fd8bc;
+  --blue-soft: #172a4d;
+  --blue: #5b8def;
+  --mint: #10392f;
+  --amber-soft: #3a2e12;
+  --red-soft: #3e1b1d;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  --text-2: #c4d3d9;
+  --good-ink: #8ef0cf;
+  --bad-ink: #ffb3b3;
+  --glass: rgba(19, 33, 38, 0.78);
+  --panel-glass: rgba(19, 33, 38, 0.96);
+  color-scheme: dark;
+}
+
+.hero-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--text);
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(15, 32, 43, 0.08);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--primary);
+}
+
+.theme-btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+body,
+.panel,
+.section-card,
+.option-btn,
+.answer-card {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-label {
+    display: none;
+  }
+
+  .theme-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
 }
 
 * {
@@ -79,7 +170,7 @@ button {
   place-items: center;
   width: 88px;
   height: 88px;
-  border: 5px solid #ffffff;
+  border: 5px solid var(--panel);
   border-radius: 50%;
   background: linear-gradient(145deg, var(--primary), var(--blue));
   box-shadow: var(--shadow);
@@ -106,7 +197,7 @@ button {
   padding: 6px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--glass);
   box-shadow: 0 14px 36px rgba(15, 32, 43, 0.08);
   backdrop-filter: blur(14px);
 }
@@ -121,7 +212,7 @@ button {
 }
 
 .nav-tab.is-active {
-  background: #ffffff;
+  background: var(--panel);
   color: var(--text);
   box-shadow: 0 10px 22px rgba(15, 32, 43, 0.08);
 }
@@ -129,9 +220,9 @@ button {
 .panel,
 .quiz,
 .result-panel {
-  border: 1px solid rgba(219, 231, 232, 0.95);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--panel-glass);
   box-shadow: var(--shadow);
 }
 
@@ -192,7 +283,7 @@ button {
   min-height: 112px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: var(--panel);
   padding: 15px;
   text-align: left;
   transition:
@@ -262,7 +353,7 @@ button {
 .count-btn {
   min-width: 52px;
   border: 1px solid var(--line);
-  background: #ffffff;
+  background: var(--panel);
   color: var(--text);
   padding: 0 13px;
 }
@@ -281,7 +372,7 @@ button {
   min-height: 52px;
   border: 1px solid var(--line);
   border-radius: 13px;
-  background: #ffffff;
+  background: var(--panel);
   color: var(--text);
   outline: none;
   padding: 0 16px;
@@ -301,8 +392,8 @@ button {
   margin: 14px 0;
   padding: 14px;
   border-radius: 13px;
-  background: #ffffff;
-  color: #334155;
+  background: var(--panel);
+  color: var(--text-2);
   font-weight: 900;
 }
 
@@ -322,7 +413,7 @@ button {
   align-items: center;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: var(--panel);
   padding: 16px;
 }
 
@@ -403,7 +494,7 @@ button {
 .progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: #ffffff;
+  background: var(--panel);
   transition: width 0.25s ease;
 }
 
@@ -418,7 +509,7 @@ button {
   padding: 5px 10px;
   border-radius: 999px;
   background: var(--paper);
-  color: #475569;
+  color: var(--text-2);
   font-size: 13px;
   font-weight: 950;
 }
@@ -448,8 +539,8 @@ button {
   min-height: 50px;
   border: 1px solid var(--line);
   border-radius: 13px;
-  background: #ffffff;
-  color: #334155;
+  background: var(--panel);
+  color: var(--text-2);
   padding: 12px 14px;
   text-align: left;
   line-height: 1.35;
@@ -459,13 +550,13 @@ button {
 .answer-row.correct {
   border-color: rgba(16, 185, 129, 0.48);
   background: var(--mint);
-  color: #065f46;
+  color: var(--good-ink);
 }
 
 .option-btn.wrong {
   border-color: rgba(239, 68, 68, 0.48);
   background: var(--red-soft);
-  color: #991b1b;
+  color: var(--bad-ink);
 }
 
 .option-btn.dimmed {
@@ -474,7 +565,7 @@ button {
 
 .letter {
   margin-right: 9px;
-  color: #0f172a;
+  color: var(--text);
   font-weight: 950;
 }
 
@@ -488,7 +579,7 @@ button {
   padding: 15px 16px;
   border-radius: 13px;
   background: var(--amber-soft);
-  color: #334155;
+  color: var(--text-2);
   line-height: 1.55;
 }
 
@@ -499,7 +590,7 @@ button {
 .explanation strong {
   display: block;
   margin-bottom: 4px;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .quiz-actions {
@@ -511,8 +602,8 @@ button {
 
 .ghost-btn {
   border: 1px solid var(--line);
-  background: #ffffff;
-  color: #334155;
+  background: var(--panel);
+  color: var(--text-2);
 }
 
 .ghost-btn:disabled,
@@ -536,8 +627,8 @@ button {
   height: 30px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: #ffffff;
-  color: #475569;
+  background: var(--panel);
+  color: var(--text-2);
   font-size: 12px;
   font-weight: 950;
 }
@@ -557,7 +648,7 @@ button {
 .dot.bad {
   border-color: rgba(239, 68, 68, 0.38);
   background: var(--red-soft);
-  color: #b91c1c;
+  color: var(--bad-ink);
 }
 
 .search-input {
@@ -566,14 +657,14 @@ button {
 
 .count-line {
   margin-bottom: 18px;
-  color: #475569;
+  color: var(--text-2);
   font-weight: 900;
 }
 
 .answer-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #ffffff;
+  background: var(--panel);
   padding: 18px;
 }
 
